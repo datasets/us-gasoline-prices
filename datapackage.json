@@ -1,0 +1,179 @@
+{
+  "name": "us-gasoline-prices",
+  "title": "US Gasoline Prices, Weekly since 1990, in Current and November 2026 Dollars",
+  "description": "The average US retail price of regular gasoline every week since August 1990, with monthly averages and prices restated in November 2026 dollars. November 2026 averaged $3.82 a gallon, the highest for any November since 1990 at the time, but after inflation November 2012 was about 30% dearer, and June 2008 remains the highest month in real terms at $6.23.",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "path": "https://www.eia.gov/about/copyrights_reuse.php",
+      "title": "EIA and BLS data: works of the US federal government, public domain"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Energy Information Administration, US regular all formulations retail gasoline prices, weekly (via FRED series GASREGW)",
+      "path": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EMM_EPMR_PTE_NUS_DPG&f=W"
+    },
+    {
+      "title": "US Bureau of Labor Statistics, Consumer Price Index for All Urban Consumers, not seasonally adjusted (via FRED series CPIAUCNS)",
+      "path": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "name": "weekly",
+      "path": "data/weekly.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "week",
+            "type": "date",
+            "description": "Date of the weekly survey (Monday)"
+          },
+          {
+            "name": "price_usd",
+            "type": "number",
+            "description": "Average retail price of regular gasoline, US, $ per gallon including taxes"
+          },
+          {
+            "name": "price_real_usd",
+            "type": "number",
+            "description": "The same in November 2026 dollars (CPI-U, not seasonally adjusted, of the survey month); blank where that month's CPI is unavailable"
+          }
+        ],
+        "primaryKey": [
+          "week"
+        ]
+      }
+    },
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "format": "csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month"
+          },
+          {
+            "name": "price_usd",
+            "type": "number",
+            "description": "Average of the weekly prices in the month, $ per gallon"
+          },
+          {
+            "name": "weeks",
+            "type": "integer",
+            "description": "Number of weekly surveys averaged (months with fewer than four are left out)"
+          },
+          {
+            "name": "cpi_u",
+            "type": "number",
+            "description": "Consumer Price Index for All Urban Consumers, not seasonally adjusted, 1982–84 = 100"
+          },
+          {
+            "name": "price_real_usd",
+            "type": "number",
+            "description": "Monthly average price in November 2026 dollars"
+          }
+        ],
+        "primaryKey": [
+          "month"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "gasoline-real",
+      "title": "Gasoline hit a record for November in 2026, but not after inflation",
+      "resources": [
+        "monthly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.price_real_usd != null && isValid(datum.price_real_usd)"
+          },
+          {
+            "fold": [
+              "price_usd",
+              "price_real_usd"
+            ],
+            "as": [
+              "series",
+              "value"
+            ]
+          },
+          {
+            "calculate": "datum.series == 'price_usd' ? 'Price at the time' : 'In November 2026 dollars'",
+            "as": "Series"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2
+        },
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "value",
+            "type": "quantitative",
+            "axis": {
+              "title": "US regular gasoline, $ per gallon"
+            }
+          },
+          "color": {
+            "field": "Series",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Price at the time",
+                "In November 2026 dollars"
+              ],
+              "range": [
+                "#c2410c",
+                "#1d4ed8"
+              ]
+            },
+            "legend": {
+              "orient": "top",
+              "labelLimit": 300
+            }
+          }
+        },
+        "config": {
+          "view": {
+            "stroke": null
+          },
+          "axis": {
+            "labelFontSize": 12,
+            "titleFontSize": 12,
+            "labelColor": "#555555",
+            "titleColor": "#555555",
+            "gridColor": "#e5e5e5"
+          }
+        }
+      }
+    }
+  ],
+  "status": "structured"
+}
