@@ -103,9 +103,6 @@
         "height": 320,
         "transform": [
           {
-            "filter": "datum.price_real_usd != null && isValid(datum.price_real_usd)"
-          },
-          {
             "fold": [
               "price_usd",
               "price_real_usd"
@@ -114,6 +111,9 @@
               "series",
               "value"
             ]
+          },
+          {
+            "filter": "isValid(datum.value) && datum.value > 0"
           },
           {
             "calculate": "datum.series == 'price_usd' ? 'Price at the time' : 'In November 2026 dollars'",
@@ -130,7 +130,8 @@
             "type": "temporal",
             "axis": {
               "title": null,
-              "format": "%Y"
+              "format": "%Y",
+              "tickCount": 12
             }
           },
           "y": {
