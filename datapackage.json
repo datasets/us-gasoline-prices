@@ -1,7 +1,7 @@
 {
   "name": "us-gasoline-prices",
   "title": "US Gasoline Prices, Weekly since 1990, in Current and November 2026 Dollars",
-  "description": "The average US retail price of regular gasoline every week since August 1990, with monthly averages and prices restated in November 2026 dollars. November 2026 averaged $3.82 a gallon, the highest for any November since 1990 at the time, but after inflation November 2012 was about 30% dearer, and June 2008 remains the highest month in real terms at $6.23.",
+  "description": "US gasoline averaged $3.82 a gallon in November 2026, the highest for any November since 1990 at the time, but after inflation November 2012 was about 30% dearer and June 2008 remains the highest month in real terms at $6.23. The average US retail price of regular gasoline every week since August 1990, with monthly averages and prices restated in November 2026 dollars, from the Energy Information Administration.",
   "licenses": [
     {
       "name": "US-PD",
@@ -151,8 +151,8 @@
                 "In November 2026 dollars"
               ],
               "range": [
-                "#c2410c",
-                "#1d4ed8"
+                "#8b929d",
+                "#111827"
               ]
             },
             "legend": {

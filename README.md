@@ -1,4 +1,4 @@
-The average price of a gallon of regular gasoline in the United States each week since August 1990, from the Energy Information Administration's weekly survey of filling stations, with monthly averages and every price restated in November 2026 dollars using the consumer price index.
+US gasoline averaged $3.82 a gallon in November 2026, the highest for any November since 1990 at the time, but after inflation November 2012 was about 30% dearer and June 2008 remains the highest month in real terms at $6.23. The average price of a gallon of regular gasoline in the United States each week since August 1990, from the Energy Information Administration's weekly survey of filling stations, with monthly averages and every price restated in November 2026 dollars using the consumer price index.
 
 ## What stands out
 
