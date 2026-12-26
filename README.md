@@ -2,7 +2,7 @@ US gasoline averaged $3.82 a gallon in November 2026, the highest for any Novemb
 
 ## What stands out
 
-Gasoline averaged $3.82 a gallon in November 2026, the highest for any November since 1990, after prices jumped from $2.81 in January to $4.48 in May. After inflation it was not a record: November 2012 cost about $5.04 in today's money, 30% more, and November 2011 almost as much. The real-terms peak for any month is still June 2008, at about $6.23 in today's dollars.
+Gasoline averaged $3.82 a gallon in November 2026, the highest for any November since 1990, after prices jumped from $2.81 in January to $4.48 in May. After inflation it was not a record: November 2012 cost about $5.04 in November 2026 dollars, 30% more, and November 2011 almost as much. The real-terms peak for any month is still June 2008, at about $6.23 in November 2026 dollars.
 
 ## Data
 
@@ -13,7 +13,7 @@ Gasoline averaged $3.82 a gallon in November 2026, the highest for any November 
 
 Prices are EIA's US average for regular gasoline of all formulations, including taxes, from its Monday survey of retail outlets. Monthly figures here are simple averages of the weekly prices in each month, as EIA's own are; months with fewer than four weekly surveys (August 1990, December 1990 and January 1991, when six weeks are missing from the source, and the current month until it has four) are left out of the monthly table. Prices are converted to November 2026 dollars with the all-items CPI-U (not seasonally adjusted) for the month of each survey; weeks in months whose CPI is unavailable have no real price. The October 2025 CPI was never published because of the government shutdown, so October 2025 has no real price either.
 
-Run `python3 scripts/build.py` to rebuild the CSVs from the files in `archive/`. Add `--download` to fetch the latest figures first.
+Run `python3 scripts/build.py` to rebuild the CSVs from the files in `archive/`. Add `--download` to fetch the latest figures first; `archive/` holds the files behind the first version.
 
 ## Upkeep
 
