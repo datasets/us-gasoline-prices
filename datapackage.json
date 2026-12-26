@@ -20,8 +20,24 @@
     }
   ],
   "upkeep": {
-    "mode": "frozen",
-    "snapshot": "2026-12-13"
+    "mode": "living",
+    "refresh": "weekly",
+    "maxLagDays": 21,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "weekly": {
+          "key": "week",
+          "dateField": "week",
+          "maxKeyLoss": 0
+        },
+        "monthly": {
+          "key": "month",
+          "dateField": "month",
+          "maxKeyLoss": 0
+        }
+      }
+    }
   },
   "resources": [
     {
@@ -176,5 +192,5 @@
       }
     }
   ],
-  "status": "structured"
+  "status": "monitored"
 }
