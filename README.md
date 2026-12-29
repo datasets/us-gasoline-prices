@@ -4,6 +4,10 @@ US gasoline averaged $3.82 a gallon in November 2026, the highest for any Novemb
 
 Gasoline averaged $3.82 a gallon in November 2026, the highest for any November since 1990, after prices jumped from $2.81 in January to $4.48 in May. After inflation it was not a record: November 2012 cost about $5.04 in November 2026 dollars, 30% more, and November 2011 almost as much. The real-terms peak for any month is still June 2008, at about $6.23 in November 2026 dollars.
 
+## Stories from this data
+
+- [Was 2026’s gas price spike the worst ever?](https://datahub.io/blog/gasoline-real-price): US gas prices jumped a record 55% in 13 weeks. After inflation, the peak looks different.
+
 ## Data
 
 - `weekly`: the weekly US average retail price of regular gasoline, in dollars at the time and in November 2026 dollars.
